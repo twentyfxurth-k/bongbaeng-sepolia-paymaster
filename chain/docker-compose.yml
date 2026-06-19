@@ -1,0 +1,7 @@
+# สำหรับเครื่องที่มี docker (server oracle-school ไม่มีสิทธิ์ → ใช้ start-chain.sh แทน)
+services:
+  arra-chain:
+    image: ghcr.io/foundry-rs/foundry:latest
+    command: anvil --chain-id 20260619 --host 0.0.0.0 --block-time 2 --state /data/state.json
+    ports: ["20619:8545"]
+    volumes: ["./data:/data"]
